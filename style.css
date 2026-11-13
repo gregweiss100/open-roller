@@ -1,0 +1,625 @@
+:root {
+  --bg: #efe7d6;
+  --panel: #faf5ea;
+  --ink: #2b2117;
+  --muted: #7a6a55;
+  --line: #d9cbae;
+  --hover: #f1e7d2;
+  --selected: #ecdfc3;
+  --accent: #8f2c24;
+  --accent-ink: #ffffff;
+  --good: #2f6b3a;
+  --bad: #a3271f;
+  --scrim: rgba(43, 33, 23, 0.35);
+  /* clickable dice: the accent, thinned out */
+  --dice-bg: rgba(143, 44, 36, 0.10);
+  --dice-hover: rgba(143, 44, 36, 0.19);
+  --dice-line: rgba(143, 44, 36, 0.30);
+}
+html.dark {
+  color-scheme: dark;   /* native scrollbars and dropdowns go dark too */
+  --bg: #181410;
+  --panel: #221c16;
+  --ink: #e9dfca;
+  --muted: #a3937b;
+  --line: #3a3226;
+  --hover: #2a231b;
+  --selected: #342b20;
+  --accent: #d05c4c;
+  --accent-ink: #ffffff;
+  --good: #7fbf7a;
+  --bad: #e5766a;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --dice-bg: rgba(208, 92, 76, 0.16);
+  --dice-hover: rgba(208, 92, 76, 0.28);
+  --dice-line: rgba(208, 92, 76, 0.40);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; height: 100vh; display: flex; flex-direction: column;
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  background: var(--bg); color: var(--ink);
+}
+header {
+  display: flex; align-items: baseline; gap: 12px; flex: none;
+  padding: 10px 22px; background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+h1 { font-family: Georgia, serif; font-size: 20px; margin: 0; }
+#corpus-note { color: var(--muted); font-size: 12px; }
+#theme-toggle, #credits-btn {
+  font-size: 12px; color: var(--muted);
+  background: transparent; border: none; padding: 0; cursor: pointer;
+}
+#credits-btn { margin-left: auto; }
+#theme-toggle:hover, #credits-btn:hover { color: var(--ink); }
+
+/* ---------- credits ---------- */
+#credits {
+  width: min(680px, 92vw); max-height: 82vh; padding: 18px 22px;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+#credits::backdrop { background: var(--scrim); }
+.credits-head { display: flex; align-items: baseline; justify-content: space-between; }
+.credits-head h2 { font-family: Georgia, serif; font-size: 18px; margin: 0 0 6px; }
+.credit h3 { font-size: 15px; margin: 14px 0 0; }
+.credit p { margin: 4px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.credit .credit-meta { color: var(--muted); font-size: 12px; }
+
+main { flex: 1; display: flex; min-height: 0; }
+
+/* ---------- browse sidebar ---------- */
+#browse {
+  width: 360px; min-width: 280px; display: flex; flex-direction: column;
+  background: var(--panel); border-right: 1px solid var(--line);
+}
+#modes {
+  display: flex; gap: 13px; padding: 0 16px; flex: none;
+  border-bottom: 1px solid var(--line);
+}
+/* The browse tabs are plain words; the open one is underlined. */
+#modes .mode {
+  flex: none; white-space: nowrap; border: none; border-radius: 0;
+  padding: 10px 0 8px; border-bottom: 2px solid transparent;
+}
+#modes .mode:hover { background: transparent; color: var(--ink); }
+#modes .mode.active { background: transparent; border-bottom-color: var(--accent); }
+.mode {
+  flex: 1; padding: 5px 0; font-size: 13px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent;
+  color: var(--muted); border-radius: 7px;
+}
+.mode:hover { background: var(--hover); }
+.mode.active { background: var(--selected); color: var(--ink); font-weight: 600; }
+#search-bar { position: relative; flex: none; margin: 10px 16px 0; }
+#search {
+  width: 100%; font: inherit; font-size: 13px; padding: 5px 28px 5px 10px;
+  border: 1px solid var(--line); border-radius: 7px;
+  background: var(--bg); color: var(--ink);
+}
+#search::placeholder { color: var(--muted); }
+#search:focus { outline: none; border-color: var(--accent); }
+#search-clear {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  font-size: 17px; line-height: 1; padding: 2px 6px; cursor: pointer;
+  background: transparent; border: none; color: var(--muted);
+}
+#search-clear:hover { color: var(--ink); }
+#crumbs { padding: 10px 16px 6px; font-size: 13px; flex: none; }
+.crumb { color: var(--accent); cursor: pointer; text-decoration: none; }
+.crumb.here { color: var(--muted); cursor: default; }
+.sep { margin: 0 6px; color: var(--muted); }
+
+#list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.row {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; padding: 7px 12px 7px 16px; cursor: pointer;
+}
+.row:hover { background: var(--hover); }
+.row .main { flex: 1; min-width: 0; }
+.t-title { display: block; }
+.t-sub { display: block; font-size: 12px; color: var(--muted); }
+.count { color: var(--muted); font-size: 12px; flex: none; }
+.roll-mini {
+  flex: none; font-size: 12px; cursor: pointer; color: var(--accent);
+  background: transparent; border: 1px solid var(--line);
+  border-radius: 6px; padding: 2px 9px;
+}
+.roll-mini:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* With a mouse, the Roll button only appears on the row under it. */
+@media (hover: hover) {
+  .row .roll-mini { visibility: hidden; }
+  .row:hover .roll-mini, .roll-mini:focus-visible, .row .row-tool.open { visibility: visible; }
+}
+/* Add / Remove sit beside Roll, quieter than it. */
+.row-tool { color: var(--muted); }
+.row-tool:hover, .row-tool.open { background: var(--hover); border-color: var(--line); color: var(--ink); }
+
+/* ---------- collections ---------- */
+.coll-note { color: var(--muted); font-style: italic; font-size: 13px; padding: 10px 16px; margin: 0; }
+.coll-add { padding: 10px 16px; }
+.crumb-tools { float: right; display: flex; gap: 6px; }
+.crumb-tools .ghost-btn { padding: 1px 8px; }
+.coll-name {
+  font: inherit; font-size: 13px; padding: 2px 8px; width: 200px;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--ink);
+}
+.coll-name:focus { outline: none; border-color: var(--accent); }
+.row.missing { cursor: default; }
+.row.missing .t-title { color: var(--muted); font-style: italic; }
+.row.dragging { opacity: 0.4; }
+.row.drop-before { box-shadow: inset 0 2px 0 var(--accent); }
+.row.drop-after { box-shadow: inset 0 -2px 0 var(--accent); }
+.coll-menu {
+  position: fixed; z-index: 30; min-width: 200px; max-width: 320px;
+  max-height: 60vh; overflow-y: auto; padding: 5px 0; font-size: 13px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+.coll-opt { display: flex; gap: 8px; align-items: center; padding: 4px 12px; cursor: pointer; }
+.coll-opt:hover { background: var(--hover); }
+.coll-opt input { margin: 0; accent-color: var(--accent); }
+.coll-new {
+  display: block; width: 100%; text-align: left; padding: 5px 12px;
+  font: inherit; color: var(--accent); background: transparent;
+  border: none; cursor: pointer;
+}
+.coll-new:hover { background: var(--hover); }
+.coll-opt + .coll-new { margin-top: 4px; border-top: 1px solid var(--line); }
+.coll-menu .coll-name { display: block; margin: 4px 10px; width: calc(100% - 20px); }
+.coll-menu .coll-note { padding: 4px 12px; }
+
+/* ---------- roll history ---------- */
+#history { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#history-head {
+  display: flex; align-items: baseline; gap: 14px; flex: none;
+  padding: 16px 28px 8px;
+}
+#history-head h2 { font-family: Georgia, serif; font-size: 18px; margin: 0; }
+.ghost-btn {
+  font-size: 12px; color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 7px;
+  padding: 3px 10px; cursor: pointer;
+}
+.ghost-btn:hover { background: var(--hover); }
+/* Bottom padding lets the last card scroll clear of the oracle dice. */
+#feed { list-style: none; margin: 0; padding: 4px 28px 84px; overflow-y: auto; flex: 1; }
+.roll-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 16px; margin-bottom: 8px; max-width: 84ch;
+  animation: cardin 0.18s ease;
+}
+@keyframes cardin { from { opacity: 0; transform: translateY(-4px); } }
+.roll-result { font: 17px/1.5 Georgia, serif; white-space: pre-wrap; }
+.roll-card.error .roll-result { color: var(--accent); font-size: 14px; }
+.roll-src { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.roll-src a { color: var(--accent); cursor: pointer; }
+.roll-src a:hover { text-decoration: underline; }
+.empty { color: var(--muted); font-style: italic; margin: 40px auto; text-align: center; }
+
+/* ---------- dice in text: click to roll, click the number to reroll ---------- */
+.dice {
+  display: inline-block; text-align: center; white-space: nowrap;
+  line-height: 1.2; padding: 0 0.3em; margin: 0 1px; cursor: pointer;
+  background: var(--dice-bg); border: 1px solid var(--dice-line); border-radius: 4px;
+}
+.dice:hover { background: var(--dice-hover); }
+.dice:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Unseen, no height: the formula over the widest possible result. It holds
+   the box open, so the box is the same width before and after every click. */
+.dice::before {
+  content: attr(data-f) "\A" attr(data-wide); white-space: pre;
+  display: block; height: 0; overflow: hidden; visibility: hidden;
+}
+.dice.flash { animation: dice-flash 0.3s ease; }
+@keyframes dice-flash { from { background: var(--accent); color: var(--accent-ink); } }
+@media (prefers-reduced-motion: reduce) { .dice.flash { animation: none; } }
+
+/* ---------- flyout ---------- */
+#backdrop { position: fixed; inset: 0; background: var(--scrim); z-index: 10; }
+#flyout {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 20;
+  width: min(600px, 94vw); overflow-y: auto; padding: 22px 26px 84px;
+  background: var(--panel); border-left: 1px solid var(--line);
+}
+#flyout:not([hidden]) { animation: slidein 0.18s ease; }
+@keyframes slidein { from { transform: translateX(30px); opacity: 0; } }
+.fly-close {
+  position: absolute; top: 12px; right: 14px; font-size: 22px; line-height: 1;
+  background: transparent; border: none; color: var(--muted); cursor: pointer;
+}
+.fly-close:hover { color: var(--ink); }
+#flyout h2 { font-family: Georgia, serif; font-size: 24px; margin: 0 40px 4px 0; }
+#flyout h3 { font-family: Georgia, serif; font-size: 16px; margin: 18px 0 6px; }
+.meta { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.notes {
+  font-style: italic; color: var(--muted);
+  border-left: 3px solid var(--line); padding-left: 10px;
+}
+.roll-btn {
+  display: block; font: 600 14px "Segoe UI", system-ui, sans-serif; margin: 14px 0;
+  background: var(--accent); color: var(--accent-ink); border: none;
+  border-radius: 7px; padding: 7px 20px; cursor: pointer;
+}
+.roll-btn:hover { filter: brightness(1.12); }
+.roll-btn:active { transform: translateY(1px); }
+.gate { color: var(--muted); max-width: 52ch; }
+
+.entries-wrap { overflow-x: auto; }
+.entries { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.entries th, .entries td {
+  border: 1px solid var(--line); padding: 4px 9px;
+  text-align: left; vertical-align: top;
+}
+.entries th { background: var(--hover); font-size: 12px; text-transform: capitalize; }
+.entries td.roll-no {
+  white-space: nowrap; color: var(--muted);
+  font-family: Consolas, monospace; font-size: 12px;
+}
+.tbl-link { color: var(--accent); cursor: pointer; }
+.tbl-link:hover { text-decoration: underline; }
+.comps { padding-left: 22px; margin: 6px 0; }
+.comps li { margin-bottom: 6px; }
+.comp-extra { color: var(--muted); font-size: 12.5px; }
+code.raw {
+  font-family: Consolas, monospace; font-size: 12.5px;
+  background: var(--hover); border-radius: 4px; padding: 1px 5px;
+}
+.tmpl {
+  font-family: Consolas, monospace; font-size: 12px;
+  color: var(--muted); white-space: pre-wrap;
+}
+
+/* ---------- bundles ---------- */
+.b-chapter {
+  padding: 12px 16px 4px; font-size: 11.5px; font-weight: 600;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em;
+}
+.b-group { padding: 6px 16px 2px 26px; font-size: 12px; color: var(--muted); font-style: italic; }
+#bundle-view, #proc-view { flex: 1; overflow-y: auto; padding: 12px 28px 84px; }
+#bundle-view h2, #proc-view h2 { font-family: Georgia, serif; font-size: 24px; margin: 8px 0 2px; }
+.chip {
+  font: 600 10px/1.6 "Segoe UI", system-ui, sans-serif; letter-spacing: 0.04em;
+  border: 1px solid var(--line); color: var(--muted); border-radius: 8px;
+  padding: 0 7px; vertical-align: 4px; margin-left: 10px;
+}
+.b-seed { color: var(--muted); margin: 0 0 8px; }
+.b-instruction { font-size: 13px; max-width: 80ch; margin: 0 0 4px; }
+.b-note { font-size: 12px; color: var(--muted); font-style: italic; max-width: 80ch; margin: 0; }
+.b-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+.b-reroll { font-size: 14px; padding: 7px 16px; margin: 0; }
+.b-branches { display: flex; gap: 6px; flex-wrap: wrap; }
+.b-branches .mode { flex: none; padding: 4px 12px; }
+.b-cells.grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
+  gap: 8px; align-items: start;
+}
+.b-cells.seq { display: flex; flex-direction: column; gap: 8px; max-width: 90ch; }
+.b-cell {
+  display: flex; gap: 6px; align-items: baseline;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 7px; padding: 8px 12px;
+}
+.b-cell.pinned { border-left: 3px solid var(--accent); }
+.b-body { flex: 1; min-width: 0; }
+.b-label { font-weight: 600; margin-right: 8px; }
+.b-val { white-space: pre-wrap; }
+.b-tools { flex: none; display: flex; gap: 2px; align-items: baseline; }
+.b-tool {
+  background: transparent; border: none; cursor: pointer;
+  font-size: 12px; padding: 2px 4px; color: var(--muted);
+}
+.b-tool:hover { color: var(--ink); }
+.b-tool.on { color: var(--accent); }
+/* With a mouse, pin and reroll only appear on the line under it. */
+@media (hover: hover) {
+  .b-tools, .tt-head .b-tool { opacity: 0; }
+  .b-cell:hover .b-tools, .fx-node:hover > .fx-head .b-tools,
+  .pr-sec-head:hover .b-tools, .tt-head:hover .b-tool,
+  .b-tools:focus-within, .tt-head .b-tool:focus-visible { opacity: 1; }
+}
+.b-then { margin-top: 14px; font-size: 13px; }
+
+/* collapsible sidebar headings */
+.b-collapsible { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.b-collapsible:hover { background: var(--hover); }
+.b-collapsible-name { flex: 1; }
+.caret { font-size: 10px; width: 9px; }
+.b-source {
+  padding: 11px 16px; font-family: Georgia, serif; font-size: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.b-chapter.b-collapsible { padding-left: 16px; }
+.b-source + .b-chapter { border-top: none; }
+
+/* two-tag spread: the pair is rolled, every option is listed */
+.tt-grid {
+  display: grid; grid-template-columns: 118px 1fr 1fr;
+  gap: 0 14px; align-items: start; max-width: 1250px;
+}
+.tt-head {
+  padding: 0 0 6px; border-bottom: 2px solid var(--line); align-self: stretch;
+}
+.tt-head.pinned { border-bottom-color: var(--accent); }
+.tt-head-row { display: flex; align-items: baseline; gap: 6px; }
+.tt-name { font-size: 16px; overflow-wrap: anywhere; }
+.tt-corner { border-bottom: 2px solid var(--line); }
+.tt-notes {
+  font-weight: 400; font-size: 12px; color: var(--muted);
+  font-style: italic; margin-top: 3px;
+}
+.tt-el {
+  font-weight: 600; padding: 14px 0 4px; align-self: stretch;
+  border-bottom: 1px solid var(--line);
+}
+.tt-opts { padding: 10px 0 4px; border-bottom: 1px solid var(--line); align-self: stretch; }
+.tt-opts ul { margin: 0; padding-left: 17px; }
+.tt-opts li { margin-bottom: 3px; }
+
+/* Too narrow for side-by-side: stack, labelling each block with its tag. */
+@media (max-width: 1000px) {
+  .tt-grid { grid-template-columns: 1fr; }
+  .tt-corner { display: none; }
+  .tt-el { border-bottom: none; padding-bottom: 0; }
+  .tt-opts { border-bottom: none; padding-top: 2px; }
+  .tt-opts::before {
+    content: attr(data-tag); font-weight: 600; font-size: 12.5px;
+    color: var(--muted);
+  }
+}
+
+@media (max-width: 800px) {
+  main { flex-direction: column; }
+  #browse {
+    width: auto; max-height: 48vh;
+    border-right: none; border-bottom: 1px solid var(--line);
+  }
+}
+
+/* fractal adventure seeds: an expanding premise tree */
+.fx-node { max-width: 92ch; }
+.fx-head { display: flex; align-items: baseline; gap: 8px; }
+.fx-src {
+  font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--muted);
+}
+.fx-text {
+  font: 16px/1.6 Georgia, serif; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 7px;
+  padding: 9px 13px; margin: 2px 0 4px;
+}
+.fx-slot {
+  font: inherit; font-weight: 600; color: var(--accent);
+  background: transparent; border: none; border-bottom: 1px dashed var(--accent);
+  padding: 0; cursor: pointer;
+}
+.fx-slot:hover { background: var(--hover); }
+.fx-slot.open {
+  color: var(--muted); border-bottom-style: solid;
+  border-bottom-color: var(--line); cursor: default;
+}
+.fx-kids {
+  margin: 0 0 6px 18px; padding-left: 14px;
+  border-left: 2px solid var(--line);
+}
+
+/* procedures: option chips on top, then one card of labelled sections */
+.pr-opts { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 0; max-width: 100ch; }
+.pr-opt-row { display: flex; gap: 12px; align-items: baseline; }
+.pr-opt-label { flex: none; width: 150px; font-size: 13px; font-weight: 600; }
+.pr-groups { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pr-choices { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+.pr-choices .mode { flex: none; padding: 4px 12px; }
+.pr-group-label { font-size: 12px; color: var(--muted); min-width: 120px; }
+.mode:disabled, .roll-btn:disabled, .b-tool:disabled { opacity: 0.5; cursor: default; }
+.pr-busy { font-size: 12px; color: var(--muted); font-style: italic; }
+.pr-error { color: var(--accent); margin: 0 0 10px; }
+.pr-sec { margin: 20px 0 0; max-width: 90ch; }
+.pr-sec.pr-tags { max-width: 1250px; }
+.pr-sec-head {
+  display: flex; align-items: baseline; gap: 8px;
+  border-bottom: 1px solid var(--line); margin-bottom: 4px;
+}
+.pr-sec-head h3 { font-family: Georgia, serif; font-size: 17px; margin: 0; }
+.pr-sec-note { font-size: 12px; color: var(--muted); font-style: italic; margin: 0 0 8px; max-width: 90ch; }
+.pr-foot { margin-top: 18px; }
+/* journey activities: one line each, the region's word for it on the right */
+.pr-acts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 6px; align-items: start;
+}
+.pr-act { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
+.pr-act.good { border-left: 3px solid var(--good); }
+.pr-act.bad { border-left: 3px solid var(--bad); }
+.pr-act.open { grid-column: 1 / -1; }
+.pr-act-head {
+  display: flex; gap: 10px; align-items: baseline; justify-content: space-between;
+  width: 100%; padding: 7px 12px; text-align: left; cursor: pointer;
+  font: inherit; color: inherit; background: transparent; border: none; border-radius: 7px;
+}
+.pr-act-head:hover { background: var(--hover); }
+.pr-act-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pr-act-name { font-weight: 600; }
+.pr-act-tags { display: flex; gap: 10px; align-items: baseline; justify-content: flex-end; flex-wrap: wrap; }
+.pr-act-mark { font-size: 12px; color: var(--muted); text-align: right; }
+.pr-act-picked { font-size: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; }
+.pr-outcomes { margin-top: 10px; }
+.pr-outcomes:empty { display: none; }
+/* the summary: each picked outcome, then the rolls it calls for set in */
+.pr-sum-item { margin-top: 12px; }
+.pr-sum-roll { margin-left: 22px; gap: 4px; }
+.pr-sum-roll .b-cell { align-items: center; }
+.pr-sum-roll .ghost-btn { padding: 1px 12px; }
+.pr-act.good .pr-act-mark { color: var(--good); font-weight: 600; }
+.pr-act.bad .pr-act-mark { color: var(--bad); font-weight: 600; }
+.pr-act-body { padding: 2px 12px 10px; border-top: 1px solid var(--line); }
+.pr-act-body p { margin: 8px 0 0; }
+.pr-act.good .pr-act-region .b-label { color: var(--good); }
+.pr-act.bad .pr-act-region .b-label { color: var(--bad); }
+.pr-select {
+  font: inherit; font-size: 13px; padding: 4px 8px; max-width: 100%;
+  border: 1px solid var(--line); border-radius: 7px;
+  background: var(--panel); color: var(--ink);
+}
+
+/* site map: numbered rooms joined by their doors */
+.pr-sec.pr-map { max-width: none; }
+.pr-map-wrap { overflow-x: auto; }
+.pr-map-svg { display: block; height: auto; }
+.pr-edge { stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; }
+.pr-edge.added { stroke-dasharray: 6 5; }
+.pr-node circle { fill: var(--panel); stroke: var(--ink); stroke-width: 1.6; }
+.pr-node.c-creature circle { fill: var(--accent); stroke: var(--accent); }
+.pr-node.c-creature .pr-num { fill: var(--accent-ink); }
+.pr-node.c-hazard circle { stroke: var(--accent); stroke-width: 3; }
+.pr-node.c-enigma circle { fill: var(--selected); }
+.pr-node.c-empty circle { stroke: var(--muted); stroke-dasharray: 3 3; }
+.pr-node.entrance circle { stroke-width: 4; }
+.pr-node.c-distractor circle { fill: var(--panel); }
+.pr-outline { fill: var(--hover); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.pr-star { font-size: 15px; fill: var(--accent); text-anchor: middle; }
+.pr-num {
+  font: 600 13px "Segoe UI", system-ui, sans-serif; fill: var(--ink);
+  text-anchor: middle; dominant-baseline: central;
+}
+.pr-kind { font: 10px "Segoe UI", system-ui, sans-serif; fill: var(--muted); text-anchor: middle; }
+.pr-loot { font-size: 11px; fill: var(--accent); }
+.pr-entry { font: 600 10px "Segoe UI", system-ui, sans-serif; fill: var(--accent); text-anchor: middle; }
+.pr-legend { font-size: 12px; color: var(--muted); margin: 4px 0 0; max-width: 90ch; }
+
+@media (max-width: 800px) {
+  .pr-opt-row { flex-direction: column; gap: 4px; }
+  .pr-opt-label { width: auto; }
+  .pr-group-label { min-width: 0; width: 100%; }
+}
+
+/* ---------- oracle dice: bottom right, on every view ---------- */
+/* Above the table flyout (20), below the Add menu (30). */
+#oracle { position: fixed; right: 18px; bottom: 18px; z-index: 25; }
+#oracle-btn {
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border-radius: 50%; border: 1px solid var(--line); cursor: pointer;
+  background: var(--panel); color: var(--accent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+#oracle-btn:hover { border-color: var(--accent); }
+#oracle-btn:active { transform: translateY(1px); }
+#oracle-btn svg { width: 36px; overflow: visible; }
+.d10 { fill: var(--panel); stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.d10-face { fill: currentColor; fill-opacity: 0.14; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.d10-edge { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; }
+#oracle-btn.rolling svg { animation: oracle-roll 0.35s ease; }
+@keyframes oracle-roll { 30% { transform: rotate(-14deg); } 65% { transform: rotate(9deg); } }
+@media (prefers-reduced-motion: reduce) { #oracle-btn.rolling svg { animation: none; } }
+
+/* The list shows while the dice or the list are hovered. Its bottom padding
+   bridges the gap, and hiding waits a moment, so the mouse can move up. */
+#oracle-panel {
+  position: absolute; right: 0; bottom: 100%; padding-bottom: 10px;
+  visibility: hidden; opacity: 0;
+  transition: opacity 0.15s ease, visibility 0s linear 0.25s;
+}
+#oracle:hover #oracle-panel,
+#oracle-btn:focus-visible ~ #oracle-panel {
+  visibility: visible; opacity: 1; transition: opacity 0.15s ease;
+}
+/* Touch screens: a tap rolls and keeps the list up until a tap elsewhere. */
+@media (hover: none) {
+  #oracle.open #oracle-panel { visibility: visible; opacity: 1; transition: opacity 0.15s ease; }
+}
+#oracle-box {
+  width: min(280px, calc(100vw - 36px)); max-height: 55vh; overflow-y: auto;
+  padding: 0 14px 8px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+.oracle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.oracle-row.one > span { grid-column: 1 / -1; line-height: 1.35; padding: 2px 0; }
+.oracle-head {
+  position: sticky; top: 0; padding: 9px 0 6px; background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+.oracle-head .ghost-btn {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  padding: 1px 8px; text-transform: none; letter-spacing: normal; font-weight: 400;
+}
+.oracle-list { list-style: none; margin: 0; padding: 4px 0 0; }
+.oracle-row { font: 15px/1.6 Georgia, serif; color: var(--muted); }
+.oracle-row.newest { color: var(--ink); }
+/* A run of rolls from one oracle sits under that oracle's name. */
+.oracle-label {
+  margin-top: 6px; font-size: 11px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+.oracle-row.error > span { grid-column: 1 / -1; color: var(--accent); font: 13px/1.5 "Segoe UI", system-ui, sans-serif; }
+.oracle-empty { margin: 10px 0 2px; color: var(--muted); font-style: italic; font-size: 13px; }
+
+/* Right click on the dice: pick which oracle they roll. The list of rolls
+   steps aside while the menu is up. */
+#oracle-menu {
+  position: absolute; right: 0; bottom: calc(100% + 10px); min-width: 180px;
+  padding: 5px 0; font-size: 13px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+#oracle.picking #oracle-panel { visibility: hidden; opacity: 0; }
+.oracle-opt {
+  display: block; width: 100%; padding: 5px 14px 5px 26px; text-align: left;
+  font: inherit; color: var(--ink); background: transparent; border: none;
+  cursor: pointer; position: relative; white-space: nowrap;
+}
+.oracle-opt:hover, .oracle-opt:focus-visible { background: var(--hover); outline: none; }
+.oracle-opt[aria-checked="true"]::before {
+  content: ""; position: absolute; left: 11px; top: 50%; width: 6px; height: 6px;
+  margin-top: -3px; border-radius: 50%; background: var(--accent);
+}
+
+/* ---------- stat blocks: a monster's name, its hover card, pinned cards ---------- */
+.mon { border-bottom: 1px dotted var(--accent); cursor: help; }
+.mon:hover, .mon:focus-visible { color: var(--accent); outline: none; }
+.stat-card {
+  position: fixed; z-index: 40; width: 330px; max-width: calc(100vw - 12px);
+  max-height: min(70vh, 520px); display: flex; flex-direction: column;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  border-top: 3px solid var(--accent); border-radius: 6px;
+  box-shadow: 0 6px 22px var(--scrim);
+  font: 12px/1.4 "Segoe UI", system-ui, sans-serif; white-space: normal;
+}
+.sc-head {
+  flex: none; display: flex; align-items: baseline; gap: 8px;
+  padding: 6px 6px 4px 10px; border-bottom: 1px solid var(--line);
+}
+.sc-name { font: 600 15px/1.2 Georgia, serif; }
+.sc-cr { color: var(--muted); white-space: nowrap; }
+.sc-tools { margin-left: auto; flex: none; }
+.sc-close { font-size: 16px; line-height: 1; padding: 0 5px; }
+.sc-body { overflow-y: auto; padding: 6px 10px 9px; }
+.sc-type { color: var(--muted); font-style: italic; margin-bottom: 3px; }
+.sc-item { margin: 0 0 3px; }
+.sc-item b { font-weight: 600; }
+.sc-abil {
+  display: grid; grid-template-columns: repeat(6, auto); gap: 2px 8px;
+  margin: 4px 0; padding: 4px 0; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); font-size: 11px;
+}
+.sc-abil b { display: block; font-size: 10px; color: var(--muted); }
+.sc-rule { border: none; border-top: 1px solid var(--line); margin: 5px 0; }
+.sc-sec {
+  margin: 7px 0 3px; padding-bottom: 1px; border-bottom: 1px solid var(--line);
+  color: var(--accent); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+/* Pinned: under the hover card and the Add menu, over everything else. */
+#stat-pins { position: fixed; inset: 0; z-index: 27; pointer-events: none; }
+#stat-pins .stat-card { pointer-events: auto; }
+.stat-card.pinned .sc-head { cursor: grab; user-select: none; touch-action: none; }
+.stat-card.dragging .sc-head { cursor: grabbing; }
+.stat-card.dragging { box-shadow: 0 10px 30px var(--scrim); }
+/* An item's card: the same card, marked apart from a monster's by its top edge. */
+.stat-card.item-card { border-top-color: var(--muted); }
+.item-card .sc-item { margin-bottom: 5px; }

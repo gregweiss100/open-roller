@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Roller</title>
+<script>
+// Apply the saved theme before first paint so there is no flash.
+try {
+  var saved = localStorage.getItem('hr-theme');
+  if (saved === 'dark' ||
+      (!saved && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css?v=3ab6b75a10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+</head>
+<body>
+<header>
+  <h1 id="app-name">Open Roller</h1>
+  <span id="corpus-note"></span>
+  <button id="credits-btn">Credits</button>
+  <button id="theme-toggle"></button>
+</header>
+<main>
+  <aside id="browse">
+    <div id="modes"></div>
+    <div id="search-bar">
+      <input id="search" type="text" placeholder="Search tables" aria-label="Search tables"
+             title="Titles, books, categories and tags" autocomplete="off" spellcheck="false">
+      <button id="search-clear" title="Clear" aria-label="Clear search" hidden>×</button>
+    </div>
+    <nav id="crumbs"></nav>
+    <ul id="list"></ul>
+  </aside>
+  <section id="history">
+    <div id="history-head">
+      <h2>History</h2>
+      <button id="clear-history" class="ghost-btn">Clear</button>
+    </div>
+    <p class="empty" id="feed-empty">Nothing rolled yet.</p>
+    <ol id="feed"></ol>
+    <div id="bundle-view" hidden></div>
+    <div id="proc-view" hidden></div>
+  </section>
+</main>
+<div id="backdrop" hidden></div>
+<aside id="flyout" hidden></aside>
+<dialog id="credits"></dialog>
+<div id="oracle">
+  <button id="oracle-btn" aria-label="Roll Action and Theme" aria-haspopup="menu">
+    <svg viewBox="0 0 38 30" aria-hidden="true">
+      <g transform="translate(2 1) rotate(-8 9 13)">
+        <path class="d10" d="M9 0.5 L17.5 11.5 L17 16.5 L9 25.5 L1 16.5 L0.5 11.5 Z"/>
+        <path class="d10-face" d="M9 0.5 L14.5 12.5 L9 18.5 L3.5 12.5 Z"/>
+        <path class="d10-edge" d="M14.5 12.5 L17.5 11.5 M3.5 12.5 L0.5 11.5 M9 18.5 L9 25.5 M14.5 12.5 L17 16.5 M3.5 12.5 L1 16.5"/>
+      </g>
+      <g transform="translate(17 3) rotate(12 9 13)">
+        <path class="d10" d="M9 0.5 L17.5 11.5 L17 16.5 L9 25.5 L1 16.5 L0.5 11.5 Z"/>
+        <path class="d10-face" d="M9 0.5 L14.5 12.5 L9 18.5 L3.5 12.5 Z"/>
+        <path class="d10-edge" d="M14.5 12.5 L17.5 11.5 M3.5 12.5 L0.5 11.5 M9 18.5 L9 25.5 M14.5 12.5 L17 16.5 M3.5 12.5 L1 16.5"/>
+      </g>
+    </svg>
+  </button>
+  <div id="oracle-panel"><div id="oracle-box"></div></div>
+  <div id="oracle-menu" role="menu" hidden></div>
+</div>
+<script>window.OPEN_ROLLER_STATIC = {"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/", "bundle": "app.zip?v=441a039952", "worker": "pyworker.js?v=304a986537"};</script>
+<script src="app.js?v=63e1a99b40"></script>
+</body>
+</html>
