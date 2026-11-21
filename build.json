@@ -12,24 +12,24 @@
       "sha256": "edfe8ba9b3baf1eb1242112b9636003b12475600b0a4aef7e3853cc9fc98dc39"
     },
     "app.js": {
-      "bytes": 98732,
-      "sha256": "63e1a99b40555023bcf6ccc8f0649f55690b88e60ea7a47ab54a63dbb90d59bb"
+      "bytes": 100150,
+      "sha256": "17d3283251658c32bcf287b7db428719ed080733f7f2d43ca9f8c7235cdeea70"
     },
     "app.zip": {
-      "bytes": 1103439,
-      "sha256": "441a039952634d3097956f5043064fe28c32cfe4acdab37bb36d5141a2128720"
+      "bytes": 1105100,
+      "sha256": "a15bca30da91933f22b98d5bd12607b2ee6fec133635b17c32480f16e0c6c65a"
     },
     "index.html": {
       "bytes": 2974,
-      "sha256": "7a8fe8391032df814e47552095e024d0ba34576fe0b90066852a2dd0f2a93aba"
+      "sha256": "8726b3e95a4dd45e903682fc0eb4f8aec31a0649065b973ded723d7791cdf33e"
     },
     "pyworker.js": {
       "bytes": 2912,
       "sha256": "304a9865374f1ca648da0e99aa4a33e2d11b36d2521b411f5e2f18603f0ccf5a"
     },
     "style.css": {
-      "bytes": 28182,
-      "sha256": "3ab6b75a10d363732bfd667c5b6ff164e27aa07cfecaa1acd55355c39c801b05"
+      "bytes": 28463,
+      "sha256": "f86daf29ad70d39b13fc9055e3fd36f2ad13bfb85ff1f4e758d4e1add65bc4cc"
     }
   }
 }

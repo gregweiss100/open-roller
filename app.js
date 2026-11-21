@@ -1911,9 +1911,23 @@ function procState(p) {
     for (const s of st.sections || []) for (const r of s.rows || []) r.worked = true;
   st.footnotes = saved.footnotes || [];
   st.resolved = saved.resolved || {};
+  if (Number.isInteger(saved.day) && saved.day > 0) st.day = saved.day;
   return st;
 }
 function saveProc(cur) { saveJSON('hr-proc-' + cur.p.id, cur.st); }
+
+// A procedure that goes day by day (p.days names the section, as Journey's
+// "Day") counts the days here. Generate starts again at day 1; the next day
+// keeps every result on the page, as the book keeps them for the region.
+function dayCount(st) { return st.day || 1; }
+function secTitle(cur, sec) {
+  return sec.id === cur.p.days ? `${sec.title} ${dayCount(cur.st)}` : sec.title;
+}
+function changeDay(cur, by) {
+  cur.st.day = Math.max(1, dayCount(cur.st) + by);
+  saveProc(cur);
+  renderProcedure();
+}
 
 function procQuery(opts) {
   const q = new URLSearchParams();
@@ -2054,6 +2068,7 @@ async function generateProc(cur) {
   cur.st.sections = d.sections.map(s => mergeSection(old.get(s.id), s));
   cur.st.footnotes = d.footnotes || [];
   cur.st.resolved = d.resolved || {};
+  if (cur.p.days) cur.st.day = 1;
   saveProc(cur);
 }
 
@@ -2258,10 +2273,25 @@ function optionControls(cur) {
 function procSectionEl(cur, sec) {
   const box = el('section', 'pr-sec pr-' + sec.kind);
   const head = el('div', 'pr-sec-head');
-  head.append(el('h3', null, sec.title));
+  head.append(el('h3', null, secTitle(cur, sec)));
+  if (sec.id === cur.p.days) {
+    // Always on show (not only on hover, like ↻): this is how a day starts.
+    const tools = el('span', 'pr-day-tools');
+    const back = el('button', 'b-tool', '−');
+    back.title = 'Previous day';
+    back.setAttribute('aria-label', 'Previous day');
+    back.disabled = PBUSY || dayCount(cur.st) === 1;
+    back.onclick = () => changeDay(cur, -1);
+    const next = el('button', 'ghost-btn', 'Next day');
+    next.disabled = PBUSY;
+    next.onclick = () => changeDay(cur, 1);
+    tools.append(back, next);
+    head.append(tools);
+  }
   // A section chained to the others (a site's rooms, treasure...) changes
-  // only with Generate, so it gets no ↻ and its lines no pin / ↻.
-  if (sec.reroll !== false) {
+  // only with Generate, so it gets no ↻ and its lines no pin / ↻. Nor does
+  // the day: nothing in it is rolled.
+  if (sec.reroll !== false && sec.id !== cur.p.days) {
     const tools = el('span', 'b-tools');
     const rr = el('button', 'b-tool', '↻');
     rr.title = 'Reroll section';
@@ -2271,6 +2301,8 @@ function procSectionEl(cur, sec) {
     head.append(tools);
   }
   box.append(head);
+  // The book's own sentence on when this part happens and how long it lasts.
+  if (sec.rule) box.append(el('p', 'pr-sec-rule', sec.rule));
   if (sec.note) box.append(el('p', 'pr-sec-note', sec.note));
 
   if (sec.kind === 'map') {
@@ -2539,7 +2571,7 @@ function procText(cur) {
   const out = [`${p.label} — ${p.book} (${p.pages})`];
   for (const sec of st.sections || []) {
     if (sec.kind === 'map') continue;       // the room key lists every exit
-    out.push('', sec.title.toUpperCase());
+    out.push('', secTitle(cur, sec).toUpperCase());
     if (sec.kind === 'tags') {
       for (const t of sec.tags) {
         out.push(t.name + (t.notes ? ': ' + t.notes : ''));
