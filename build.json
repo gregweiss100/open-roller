@@ -8,28 +8,28 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "README.md": {
-      "bytes": 4641,
-      "sha256": "edfe8ba9b3baf1eb1242112b9636003b12475600b0a4aef7e3853cc9fc98dc39"
+      "bytes": 4964,
+      "sha256": "516f84ea4421ef3f75795b3e8428af8b8d313e395f1fcd122e6a1b28a1addee9"
     },
     "app.js": {
-      "bytes": 100150,
-      "sha256": "17d3283251658c32bcf287b7db428719ed080733f7f2d43ca9f8c7235cdeea70"
+      "bytes": 143329,
+      "sha256": "8d90933bec686d4655aa6dbb72db3701a2b47fddeaf271a1baf46ea60576cc11"
     },
     "app.zip": {
-      "bytes": 1105100,
-      "sha256": "a15bca30da91933f22b98d5bd12607b2ee6fec133635b17c32480f16e0c6c65a"
+      "bytes": 1107648,
+      "sha256": "4fcfcebd0586823d1259259fdcc2ec474bf23019fe61a2ab94c6d596ab39edec"
     },
     "index.html": {
       "bytes": 2974,
-      "sha256": "8726b3e95a4dd45e903682fc0eb4f8aec31a0649065b973ded723d7791cdf33e"
+      "sha256": "ae988c40688618d8bf4fedd05c6d5b93d52a53b43ee7b7f0a0e9479e8ad157fd"
     },
     "pyworker.js": {
       "bytes": 2912,
       "sha256": "304a9865374f1ca648da0e99aa4a33e2d11b36d2521b411f5e2f18603f0ccf5a"
     },
     "style.css": {
-      "bytes": 28463,
-      "sha256": "f86daf29ad70d39b13fc9055e3fd36f2ad13bfb85ff1f4e758d4e1add65bc4cc"
+      "bytes": 35193,
+      "sha256": "3634551104bcd09bf6068407a3cdaa204b826ed816c3e57f4e16e1887a2695d1"
     }
   }
 }

@@ -59,3 +59,7 @@ This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1
 **Worlds Without Number SRD**
 
 This work includes material from the Worlds Without Number Systems Reference Document v1.0 by Kevin Crawford (Sine Nomine Publishing), whose copyright and related rights are waived via CC0 (https://creativecommons.org/publicdomain/zero/1.0/). The document asks for no credit; it is given here as a courtesy. Open Roller is not an official Sine Nomine offering and is not licensed, produced, associated with, or approved by Sine Nomine Publishing.
+
+**Icons**
+
+The icons are Font Awesome Free 6 (Solid) by Fonticons, Inc. (https://fontawesome.com), taken from allsvgicons.com and licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/). They are shown in the page's own colours; their shapes are unchanged.

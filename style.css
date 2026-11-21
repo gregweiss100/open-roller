@@ -428,46 +428,187 @@ code.raw {
 .pr-sec-note { font-size: 12px; color: var(--muted); font-style: italic; margin: 0 0 8px; max-width: 90ch; }
 /* the book's sentence on when a part happens: read before the part itself */
 .pr-sec-rule { font-size: 13px; margin: 2px 0 8px; max-width: 90ch; }
-.pr-day-tools { margin-left: auto; display: flex; gap: 6px; align-items: baseline; }
-.pr-day-tools .ghost-btn { padding: 1px 12px; }
 .pr-foot { margin-top: 18px; }
-/* journey activities: one line each, the region's word for it on the right */
-.pr-acts {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 6px; align-items: start;
-}
-.pr-act { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
-.pr-act.good { border-left: 3px solid var(--good); }
-.pr-act.bad { border-left: 3px solid var(--bad); }
-.pr-act.open { grid-column: 1 / -1; }
-.pr-act-head {
-  display: flex; gap: 10px; align-items: baseline; justify-content: space-between;
-  width: 100%; padding: 7px 12px; text-align: left; cursor: pointer;
-  font: inherit; color: inherit; background: transparent; border: none; border-radius: 7px;
-}
-.pr-act-head:hover { background: var(--hover); }
-.pr-act-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.pr-act-name { font-weight: 600; }
-.pr-act-tags { display: flex; gap: 10px; align-items: baseline; justify-content: flex-end; flex-wrap: wrap; }
-.pr-act-mark { font-size: 12px; color: var(--muted); text-align: right; }
-.pr-act-picked { font-size: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; }
 .pr-outcomes { margin-top: 10px; }
 .pr-outcomes:empty { display: none; }
-/* the summary: each picked outcome, then the rolls it calls for set in */
-.pr-sum-item { margin-top: 12px; }
-.pr-sum-roll { margin-left: 22px; gap: 4px; }
-.pr-sum-roll .b-cell { align-items: center; }
-.pr-sum-roll .ghost-btn { padding: 1px 12px; }
-.pr-act.good .pr-act-mark { color: var(--good); font-weight: 600; }
-.pr-act.bad .pr-act-mark { color: var(--bad); font-weight: 600; }
-.pr-act-body { padding: 2px 12px 10px; border-top: 1px solid var(--line); }
-.pr-act-body p { margin: 8px 0 0; }
-.pr-act.good .pr-act-region .b-label { color: var(--good); }
-.pr-act.bad .pr-act-region .b-label { color: var(--bad); }
 .pr-select {
   font: inherit; font-size: 13px; padding: 4px 8px; max-width: 100%;
   border: 1px solid var(--line); border-radius: 7px;
   background: var(--panel); color: var(--ink);
+}
+
+/* ---------- the Journey: Setup, then Play ---------- */
+.ic { width: 1em; height: 1em; flex: none; vertical-align: -0.125em; }
+.jr-block { margin: 16px 0 0; max-width: 1100px; }
+.jr-block-head {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 0 0 6px;
+  font: inherit; color: inherit; background: none; border: none; text-align: left;
+  border-bottom: 1px solid var(--line); cursor: pointer;
+}
+.jr-block-head:disabled { cursor: default; }
+div.jr-block-head { cursor: default; }
+.jr-block-head h3 { font-family: Georgia, serif; font-size: 19px; margin: 0; flex: none; }
+.jr-block-head > .ic { font-size: 18px; color: var(--muted); }
+.jr-setup-line {
+  font-size: 13px; color: var(--muted); flex: 1; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.jr-block-head > .jr-caret { margin-left: auto; font-size: 14px; }
+.jr-block-head:disabled > .jr-caret { display: none; }
+.jr-block-body { padding: 10px 0 0; }
+.jr-play { margin-top: 22px; }
+.jr-setup .b-bar button { display: inline-flex; align-items: center; gap: 7px; }
+.pr-number {
+  font: inherit; font-size: 13px; width: 6em; padding: 4px 8px;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--ink);
+}
+
+/* Setup: who undertakes which journey activity */
+.jr-party { margin-top: 14px; }
+.jr-party-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.jr-party-head > .ic { color: var(--muted); }
+.jr-party-head .pr-opt-label { width: auto; }
+.jr-party-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 6px 16px; margin-top: 8px;
+}
+.jr-adv { display: flex; align-items: center; gap: 8px; }
+.jr-adv-name { flex: none; width: 92px; font-size: 13px; }
+.jr-adv .pr-select { flex: 1; min-width: 0; }
+
+/* Play: the day, kept in view while the cards scroll under it */
+.jr-daybar {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  padding: 10px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 12px;
+}
+.jr-day-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.jr-day { display: inline-flex; align-items: center; gap: 7px; font-size: 18px; }
+.jr-day > .ic { color: var(--accent); }
+.jr-of { color: var(--muted); font-size: 14px; }
+.jr-dots { display: flex; gap: 5px; flex-wrap: wrap; margin-left: 6px; }
+.jr-dot {
+  width: 14px; height: 14px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--panel);
+}
+.jr-dot.past { background: var(--line); }
+.jr-dot.enc { border-color: var(--ink); }
+.jr-dot.on { background: var(--accent); border-color: var(--accent); }
+.jr-day-rules { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.jr-day-text { font-size: 13px; margin: 8px 0 0; max-width: 90ch; }
+
+/* a button with an icon */
+.jr-tool {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; cursor: pointer;
+  font: inherit; font-size: 13px; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 7px;
+}
+.jr-tool:hover { background: var(--hover); }
+.jr-tool:disabled { opacity: 0.45; cursor: default; }
+.jr-tool > .ic { color: var(--muted); }
+.jr-tool.on { background: var(--selected); border-color: var(--ink); }
+.jr-tool.on > .ic { color: var(--ink); }
+.jr-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+
+/* the cards */
+.jr-group { margin-top: 18px; }
+.jr-group-title {
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); margin: 0 0 6px;
+}
+.jr-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px; align-items: start;
+}
+.jr-place { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.jr-card { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; min-width: 0; }
+.jr-card.open { grid-column: 1 / -1; }
+.jr-card.today { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.jr-card-head {
+  display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 12px;
+  font: inherit; color: inherit; background: none; border: none; border-radius: 9px;
+  text-align: left; cursor: pointer;
+}
+.jr-card-head:hover { background: var(--hover); }
+.jr-card-head:focus-visible, .jr-tool:focus-visible, .jr-out:focus-visible,
+.jr-dot:focus-visible, .jr-pin-text:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.jr-card-icon { font-size: 22px; color: var(--muted); }
+.jr-card.big .jr-card-icon { font-size: 34px; color: var(--ink); }
+.jr-card-words { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.jr-kicker { font-size: 12px; color: var(--muted); }
+.jr-name {
+  font-weight: 600; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.jr-card.big .jr-name { font-family: Georgia, serif; font-size: 20px; font-weight: 700; }
+.jr-card.open .jr-name { -webkit-line-clamp: unset; }
+.jr-badges { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; flex: none; max-width: 45%; }
+.jr-badge {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px;
+}
+.jr-badge.good { color: var(--good); border-color: var(--good); }
+.jr-badge.bad { color: var(--bad); border-color: var(--bad); }
+.jr-detail { padding: 0 12px 12px; border-top: 1px solid var(--line); }
+.jr-detail > .pr-sec-note, .jr-detail > .pr-sec-rule { margin-top: 10px; }
+.jr-check { font-size: 13px; color: var(--muted); margin: 8px 0 0; max-width: 90ch; }
+.jr-when { display: inline-flex; align-items: center; gap: 6px; }
+.jr-when > .ic { color: var(--muted); }
+
+/* a result: the four degrees of success, then what follows from the one picked */
+.jr-result { margin-top: 12px; }
+.jr-outs { display: flex; gap: 6px; flex-wrap: wrap; }
+.jr-out {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; cursor: pointer;
+  font: inherit; font-size: 13px; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+}
+.jr-out:hover { background: var(--hover); }
+.jr-out.good > .ic { color: var(--good); }
+.jr-out.bad > .ic { color: var(--bad); }
+.jr-out.on.good { background: var(--good); border-color: var(--good); color: var(--accent-ink); }
+.jr-out.on.bad { background: var(--bad); border-color: var(--bad); color: var(--accent-ink); }
+.jr-out.on > .ic { color: inherit; }
+.jr-result-text { margin: 10px 0 0; max-width: 90ch; }
+.jr-roll { margin: 8px 0 0 14px; padding-left: 10px; border-left: 2px solid var(--line); }
+
+/* an encounter's treasure, under its result */
+.jr-treasure { margin-top: 14px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.jr-treasure-head { display: flex; align-items: center; gap: 8px; }
+.jr-treasure-head > .ic { color: var(--muted); }
+.jr-treasure-head h4 { margin: 0; font-size: 14px; }
+
+/* pinned: what is in effect on this day */
+.jr-pins {
+  margin-top: 10px; padding: 8px 12px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+}
+.jr-pins-head { display: flex; align-items: center; gap: 8px; }
+.jr-pins-head h4 { margin: 0; font-size: 14px; }
+.jr-pins-head > .ic { color: var(--accent); }
+.jr-pin { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0 2px; margin-top: 6px; border-top: 1px solid var(--line); }
+.jr-pin.off { opacity: 0.55; }
+.jr-pin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.jr-pin-title { font-weight: 600; font-size: 13px; }
+.jr-pin-text {
+  font: inherit; font-size: 13px; color: inherit; text-align: left; white-space: pre-line;
+  background: none; border: none; padding: 0; cursor: pointer; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.jr-pin-text.open { -webkit-line-clamp: unset; }
+.jr-pin-side { display: flex; align-items: center; gap: 6px; flex: none; }
+.jr-pin-span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.jr-pin-side .pr-select { padding: 2px 6px; }
+.jr-pin-side .jr-tool { padding: 3px 7px; }
+.jr-more {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 0 0; cursor: pointer;
+  font: inherit; font-size: 12px; color: var(--muted); background: none; border: none;
+}
+
+@media (max-width: 800px) {
+  .jr-pin { flex-direction: column; gap: 6px; }
+  .jr-badges { max-width: 50%; }
+  .jr-card.big .jr-name { font-size: 18px; }
+  .jr-card.big .jr-card-icon { font-size: 28px; }
 }
 
 /* site map: numbered rooms joined by their doors */
