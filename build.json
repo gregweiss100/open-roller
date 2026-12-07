@@ -1,7 +1,7 @@
 {
   "made_by": "scripts/build_static.py",
   "pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/",
-  "tables": 541,
+  "tables": 539,
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -16,12 +16,12 @@
       "sha256": "8d90933bec686d4655aa6dbb72db3701a2b47fddeaf271a1baf46ea60576cc11"
     },
     "app.zip": {
-      "bytes": 1107648,
-      "sha256": "4fcfcebd0586823d1259259fdcc2ec474bf23019fe61a2ab94c6d596ab39edec"
+      "bytes": 1107554,
+      "sha256": "655e1b7e1261e4154c9f1b3a861fd098665d09650826e9d61dbd1ac7807a2771"
     },
     "index.html": {
       "bytes": 2974,
-      "sha256": "ae988c40688618d8bf4fedd05c6d5b93d52a53b43ee7b7f0a0e9479e8ad157fd"
+      "sha256": "823f98db5708dff0b8e08ed4622ae472dcf135be4f8f768e44df5caae48632fa"
     },
     "pyworker.js": {
       "bytes": 2912,
