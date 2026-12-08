@@ -1069,7 +1069,7 @@ function entryContents(t) {
   const hr = el('tr');
   hr.append(el('th', null, t.dice || 'Roll'));
   const cols = t.columns || null;
-  if (cols) for (const c of cols) hr.append(el('th', null, c.replace(/[-_]/g, ' ')));
+  if (cols) for (const c of cols) hr.append(el('th', null, colTitle(c)));
   else hr.append(el('th', null, 'Result'));
   const thead = el('thead');
   thead.append(hr);
@@ -1543,8 +1543,11 @@ function chapterTitle(slug) {
     .map(w => w === 'gm' ? 'GM' : w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
 }
+const COL_ABBREVIATIONS = ['ac', 'cr', 'dc', 'gp', 'hd', 'hp', 'xp'];
 function colTitle(c) {
-  return c.replace(/[-_]/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+  // Game abbreviations show in capitals: 'save-dc' -> 'Save DC'.
+  return c.split(/[-_ ]/).map(w => COL_ABBREVIATIONS.includes(w) ? w.toUpperCase()
+    : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 }
 
 // ----- sidebar list: chapters, with grouped bundles kept together -----

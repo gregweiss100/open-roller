@@ -12,16 +12,16 @@
       "sha256": "516f84ea4421ef3f75795b3e8428af8b8d313e395f1fcd122e6a1b28a1addee9"
     },
     "app.js": {
-      "bytes": 143329,
-      "sha256": "8d90933bec686d4655aa6dbb72db3701a2b47fddeaf271a1baf46ea60576cc11"
+      "bytes": 143518,
+      "sha256": "ec13e9378a3f2d57b5ede329734dfc5e8769b9f64de46dc14d6cb62c2187bfe3"
     },
     "app.zip": {
-      "bytes": 1107554,
-      "sha256": "655e1b7e1261e4154c9f1b3a861fd098665d09650826e9d61dbd1ac7807a2771"
+      "bytes": 1107793,
+      "sha256": "10f8f8db51079abd52b62e32d79e6108ae0d3d12ac6bd3167842621c43087484"
     },
     "index.html": {
       "bytes": 2974,
-      "sha256": "823f98db5708dff0b8e08ed4622ae472dcf135be4f8f768e44df5caae48632fa"
+      "sha256": "b48b7fd3d18fe51aadc8f36d2b8f2e7be7206b5ce02222362238df97829e573c"
     },
     "pyworker.js": {
       "bytes": 2912,
